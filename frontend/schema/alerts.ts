@@ -4,6 +4,7 @@ export const alerts = {
   type: "object",
   title: "Alerts",
   description: "Define the notification title, message, schedule, and behavior.",
+  additionalProperties: false,
   default: {},
 
   examples: [
@@ -77,7 +78,7 @@ export const alerts = {
       description: "Initial notification date & time for absolute mode."
     },
     until: {
-      type: "string",
+      type: ["string", "null"],
       format: "date",
       title: "Until",
       description: "End date for repeating notifications (YYYY-MM-DD) in absolute mode."

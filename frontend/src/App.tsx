@@ -9,7 +9,7 @@ import { Calendar } from "./renderers/Calendar";
 import { Modal } from "./renderers/controllers/Modal";
 
 export const API_URL =
-  process.env.NODE_ENV === "production" ? "/api/v2" : "http://localhost:8200/api/v2";
+  process.env.NODE_ENV === "production" ? "/api/v2" : "http://localhost:8000/api/v2";
 
 function App() {
   const [distribution, setDistribution] = useState(0.5);

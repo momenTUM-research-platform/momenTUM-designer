@@ -9,12 +9,12 @@ RUN npm install
 
 COPY . .
 
-ENV NODE_ENV development
-# ENV NODE_ENV production
+# ENV NODE_ENV development
+ENV NODE_ENV production
 
-EXPOSE 3200
+EXPOSE 3000
 
 RUN npm run build
 
-CMD npm run preview -- --port 3200 --host
+CMD npm run preview -- --port 3000 --host 0.0.0.0
 
