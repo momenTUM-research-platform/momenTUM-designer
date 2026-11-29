@@ -19,54 +19,48 @@ class BlueprintQuestion(BaseModel):
     text: str
     required: bool = True
 
-    # Optional: allow semantic IDs like "current_mood_p2"
     id_hint: Optional[str] = None
 
-    # slider
     min: Optional[int] = None
     max: Optional[int] = None
     hint_left: Optional[str] = None
     hint_right: Optional[str] = None
 
-    # multi
     options: Optional[List[str]] = None
     radio: Optional[bool] = True
 
-    # text / datetime
-    subtype: Optional[str] = None  # e.g. "short"|"long"|"numeric" or "date"|"time"
+    subtype: Optional[str] = None
 
-    # yesno
     yes_text: Optional[str] = None
     no_text: Optional[str] = None
 
 
 class BlueprintSchedule(BaseModel):
-    # We keep your “relative” style because it’s easy to describe in natural language.
-    repeat: Literal["daily", "never"] = "daily"
+    scheduleMode: Literal["absolute", "relative"] = "relative"
 
-    offsetDays: int = 0
-    offsetTime: str = "08:00:00"
-
-    # Optional extra daily times; your current Alert model does NOT support these.
-    # For now we'll keep them in blueprint, but compiler will only use offsetTime.
-    times: List[str] = Field(default_factory=list)
-
-    # Total days = repeatCount + 1 (same meaning as your comment)
-    repeatCount: int = 6
-
+    repeat: Literal["never", "daily", "weekly", "monthly", "yearly"] = "daily"
     interval: int = 1
 
+    # Absolute scheduling
+    startDateTime: Optional[str] = None
+    until: Optional[str] = None
+
+    # Relative scheduling
+    expectedEnrollmentDate: Optional[str] = None
+    offsetDays: Optional[int] = 0
+    offsetTime: Optional[str] = "08:00"
+    repeatCount: Optional[int] = 0
+
+    times: List[str] = Field(default_factory=list)
+
     sticky: bool = False
-    stickyLabel: Optional[str] = None
+    stickyLabel: Optional[str] = ""
 
     random: bool = False
     randomInterval: int = 0
 
     timeout: bool = False
-    timeoutAfter: int = 0  # IMPORTANT: keep this in milliseconds (matches active study)
-
-    # Used to compute startDateTime; if missing we’ll use "today"
-    expectedEnrollmentDate: Optional[str] = None
+    timeoutAfter: int = 0
 
     message: Optional[str] = None
 
@@ -75,6 +69,7 @@ class BlueprintModule(BaseModel):
     name: str
     id_hint: Optional[str] = None
     condition: str = "*"
+
     schedule: BlueprintSchedule
     questions: List[BlueprintQuestion]
 

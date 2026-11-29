@@ -9,18 +9,19 @@ from config import settings
 
 client = OpenAI(api_key=settings.openai_api_key)
 
-MODEL_NAME = "gpt-4"  
-
+MODEL_NAME = "gpt-5.4-mini"
 
 def _chat(prompt: str, max_tokens: int) -> str:
     resp = client.chat.completions.create(
         model=MODEL_NAME,
         messages=[
-            {"role": "system", "content": "Return ONLY valid JSON. No markdown. No commentary."},
+            {
+                "role": "system",
+                "content": "Return ONLY valid JSON. No markdown. No commentary."
+            },
             {"role": "user", "content": prompt},
         ],
-        temperature=0.0,
-        max_tokens=max_tokens,
+        max_completion_tokens=max_tokens,
     )
     return resp.choices[0].message.content or ""
 
