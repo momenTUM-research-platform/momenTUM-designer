@@ -1,47 +1,39 @@
-# momenTUM Designer
+# momenTUM Study Designer
 
-This repository contains the Designer service for the momenTUM research platform. It’s shipped as Docker containers and served behind Caddy.
+The momenTUM Study Designer is a browser-based editor for ecological momentary assessment (EMA) studies. Researchers can configure questionnaires and psychomotor vigilance tasks (PVT), set assessment schedules, and inspect the study flow and calendar before sharing it.
 
-## Prerequisites
+The React and TypeScript frontend uses Vite. The FastAPI backend stores study definitions and mobile responses in MongoDB. The editor can upload studies and produce enrollment links and QR codes for the momenTUM app. It also supports REDCap project creation and manual export as ODM XML.
 
-- Docker & Docker Compose  
-- Caddy (v2)  
-- A `.env` file placed in `backend/` containing your environment variables
+## Local development
 
-## Quickstart
+Use Python 3.11, Node.js and npm, and a reachable development MongoDB instance. Copy `backend/.env.example` to `backend/.env` and set `MONGO_URL` and `MONGO_DB`. Supply the REDCap URL and super API token for REDCap operations. The settings loader also expects the `HUGGINGFACE_TOKEN` and `OPENAI_API_KEY` entries.
 
-1. **Prepare `.env`**  
-   Copy `backend/.env.example` → `backend/.env` and fill in required values (database URL, REDCap API key, etc).
+From the repository root, start the API in one terminal:
 
-2. **(Optional) Create Caddy network**  
-   If using Caddy in a separate Docker network:  
-   ```
-   docker network create caddy
-   ```
+```sh
+cd backend
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --reload --port 8000
+```
 
-3. **Launch all services**  
-   ```bash
-   docker-compose up -d --build
-   ```
+Start the frontend from the repository root in another terminal:
 
-4. **Verify endpoints**  
-   - Backend API:  `http://localhost:8200/api`  
-   - Frontend UI:  `http://localhost:3200/`  
-   - Caddy proxy: `http://localhost:8080/`  
+```sh
+cd frontend
+npm ci
+npm run dev
+```
 
-## Services
+Open `http://localhost:3200`. API documentation is at `http://localhost:8000/docs`, and `/health` on the API checks MongoDB connectivity. Run `npm run build` from `frontend/` for the production bundle. Run `python -m pytest` from `backend/` with the virtual environment active and a disposable MongoDB database whose name contains `dev` or `test` for integration tests.
 
-| Service     | Container Name           | Description               |
-| ----------- | ------------------------ | ------------------------- |
-| backend     | study-designer-api       | FastAPI backend (port 8200) |
-| frontend    | study-designer-frontend  | TypeScript UI (port 3200)  |
-| tests       | study-designer-tests     | Pytest suite               |
-| caddy       | caddy-designer           | Reverse proxy (port 8080)  |
+## Study generation prototype
 
-## Caddy Configuration
+**Generate Study** sends a text description to `POST /api/v2/nlp/generate-study`. The backend sends the prompt to OpenAI, validates the resulting blueprint, and compiles it into a study draft. Set `OPENAI_API_KEY` to use this feature. Review generated questions and schedules in the editor before uploading a study.
 
-See [`infrastructure/Caddyfile`](infrastructure/Caddyfile) for the full proxy setup.
+## Citation and license
 
----
+The frontend builds on the original momenTUM survey designer with contributions from Blen Assefa, Constantin Goeldel, and Marco Ma. Manuel Spitschan supervised the project. [Original survey designer](https://github.com/momenTUM-research-platform/momenTUM-json-maker)
 
-*All services join the same Docker Compose network by default; attach `caddy` to `caddy` network only if needed.*
+See [CITATION.cff](CITATION.cff) for citation metadata and [LICENSE](LICENSE) for the GNU General Public License v3.0.

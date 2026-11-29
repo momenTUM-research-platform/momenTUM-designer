@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use the momenTUM Study Designer, please cite this software."
+type: software
+title: "momenTUM Study Designer"
+authors:
+  - family-names: Petliak
+    given-names: Nataliia
+  - family-names: Assefa
+    given-names: Blen
+  - family-names: Goeldel
+    given-names: Constantin
+  - family-names: Ma
+    given-names: Marco
+  - family-names: Spitschan
+    given-names: Manuel
+repository-code: "https://github.com/momenTUM-research-platform/momenTUM-designer"
+url: "https://github.com/momenTUM-research-platform/momenTUM-designer"
+license: GPL-3.0-only
+keywords:
+  - ecological momentary assessment
+  - study design
+  - research software
