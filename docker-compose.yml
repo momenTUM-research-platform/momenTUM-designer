@@ -4,6 +4,7 @@ services:
     working_dir: /app
     environment:
       - PYTHONPATH=/app
+      - REDCAP_VERIFY: "false"
     container_name: study-designer-api
     restart: unless-stopped
     env_file:
@@ -21,6 +22,7 @@ services:
     working_dir: /app
     environment:
       - PYTHONPATH=/app
+      - REDCAP_VERIFY: "false"
     container_name: study-designer-tests
     env_file:
       - ./backend/.env
