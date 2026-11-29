@@ -37,6 +37,17 @@ export const question = (questions: SchemaEnum[]) => {
         default: false,
         examples: [false, true],
       },
+      role: {
+        $id: "#/properties/modules/items/properties/sections/items/properties/questions/items/properties/role",
+        type: "string",
+        title: "Question role",
+        description: "Optional platform role for this question.",
+        oneOf: [
+          { const: "", title: "None" },
+          { const: "participant_id", title: "Participant ID" },
+        ],
+        default: "",
+      },
       hide_id: {
         $id: "#/properties/modules/items/properties/sections/items/properties/questions/items/anyOf/0/properties/hide_id",
         type: "string",

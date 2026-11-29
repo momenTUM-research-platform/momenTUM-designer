@@ -201,6 +201,8 @@ class SectionQuestionBase(BaseModel):
     hide_value: Optional[Union[str, bool]] = None
     hide_if: Optional[bool] = None
 
+    role: Optional[Literal["participant_id"]] = None
+
     model_config = ConfigDict(populate_by_alias=True)
 
 

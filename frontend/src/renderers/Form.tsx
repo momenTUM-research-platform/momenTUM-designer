@@ -100,11 +100,17 @@ export function Form({ id }: { id: string }) {
 
   // Hide min/max unless subtype === "numeric" ===
   if (atom.content._type === "question") {
-    // cast to any so TS knows about our new props
+  
     const { subtype } = atom.content as any;
+  
     if (subtype !== "numeric") {
-      uiSchema.min_value = { "ui:widget": "hidden" };
-      uiSchema.max_value = { "ui:widget": "hidden" };
+      uiSchema.min_value = {
+        "ui:widget": "hidden",
+      };
+  
+      uiSchema.max_value = {
+        "ui:widget": "hidden",
+      };
     }
   }
 
@@ -125,8 +131,22 @@ export function Form({ id }: { id: string }) {
          *          Then schedule a debounced save.
          */
         onChange={({ formData }) => {
-          const old = useStore.getState().atoms.get(id)!.content;
-          setAtom(id, { ...old, ...formData });
+          const old =
+            useStore.getState().atoms.get(id)!.content;
+        
+          const next: any = {
+            ...old,
+            ...formData,
+          };
+        
+          if (
+            atom.content._type === "question" &&
+            !formData.role
+          ) {
+            delete next.role;
+          }
+        
+          setAtom(id, next);
           debouncedSave();
         }}
         /**
